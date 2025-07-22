@@ -2,11 +2,10 @@
 import Link from "next/link";
 import Menu from "@/src/components/menu";
 import CartIcon from "./CartIcon";
-import { useState } from "react";
 import Image from "next/image";
+import UserLinks from "./UserLinks";
 
 const Navbar = () => {
-  const [user, setUser] = useState(false);
   return (
     <div className="h-12 text-red-500 p-4 flex justify-between items-center border-b-2 border-b-red-500 uppercase md:h-24">
       <div className="hidden md:flex gap-4">
@@ -24,13 +23,6 @@ const Navbar = () => {
         <Menu />
       </div>
       <div className="hidden md:flex gap-4">
-        {user ? (
-          <Link className="m-3.5" href="/">
-            Login
-          </Link>
-        ) : (
-          <Link href="/orders">Orders</Link>
-        )}
         <div className="flex items-center gap-2 cursor-pointer font-bold text-yellow-400 rounded-md">
           <Image
             className="invert"
@@ -42,6 +34,7 @@ const Navbar = () => {
           <span>123 456 78</span>
         </div>
         <CartIcon />
+        <UserLinks></UserLinks>
       </div>
     </div>
   );

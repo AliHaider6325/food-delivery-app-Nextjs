@@ -1,14 +1,27 @@
 import React from "react";
-import { menu } from "@/src/data";
+// import { menu } from "@/src/data";
 import Link from "next/link";
+import { MenuType } from "@/src/types/types";
 
-const page = () => {
+async function getData() {
+  const res = await fetch("http://localhost:3000/api/categories", {
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new Error("Failed");
+  }
+  return res.json();
+}
+
+const page = async () => {
+  const data = await getData();
+  const menu: MenuType = data.categories;
   return (
     <div className="p-4 lg:px-20 xl:px-40 h-[cal(100vh-9rem)] flex flex-col md:flex-row items-center">
-      {menu.map((category) => (
+      {menu.map((category, index) => (
         <Link
           href={`/menu/${category.slug}S`}
-          key={category.id}
+          key={category.id.toString()}
           className="w-full h-1/3 bg-cover p-8 md:h-1/2"
           style={{ backgroundImage: `url(${category.img})` }}
         >

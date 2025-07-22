@@ -1,35 +1,49 @@
 import Image from "next/image";
 import React from "react";
-import { featuredProducts } from "../data";
 
-const FeaturedItems = () => {
+const getData = async () => {
+  const res = await fetch("http://localhost:3000/api/products", {
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch featured products!");
+  }
+
+  return res.json();
+};
+
+const Featured = async () => {
+  const data = await getData();
+
   return (
     <div className="w-screen overflow-x-scroll text-red-500">
+      {/* WRAPPER */}
       <div className="w-max flex">
-        {featuredProducts.map((items) => (
+        {/* SINGLE ITEM */}
+        {data?.map((item: any) => (
           <div
-            key={items.id}
-            className="w-screen h-[60vh] flex flex-col items-center justify-around p-4 hover: bg-fuchsia-50 transition-all duration-300 md:w-[50vw] xl:w-[33vw] xl:h-[90vh]"
+            key={item.id}
+            className="w-screen h-[60vh] flex flex-col items-center justify-around p-4 hover:bg-fuchsia-50 transition-all duration-300 md:w-[50vw] xl:w-[33vw] xl:h-[90vh]"
           >
-            {items.img && (
+            {/* IMAGE CONTAINER */}
+            {item.img && (
               <div className="relative flex-1 w-full hover:rotate-[60deg] transition-all duration-500">
                 <Image
-                  className="object-contain"
-                  src={items.img}
-                  alt={""}
+                  src={item.img}
+                  alt={item.title}
                   fill
-                ></Image>
+                  className="object-contain"
+                />
               </div>
             )}
-            <div className="flex-1 flex flex-col items-center justify-center text-center gap-4">
-              <h1 className="text-xl font-bold uppercase xl:2xl 2xl:3xl">
-                {items.title}
+            {/* TEXT CONTAINER */}
+            <div className=" flex-1 flex flex-col items-center justify-center text-center gap-4">
+              <h1 className="text-xl font-bold uppercase xl:text-2xl 2xl:text-3xl">
+                {item.title}
               </h1>
-              <p className="p-4 2xl:p-8">{items.desc}</p>
-              <span className="text-xl font-bold">{items.price}</span>
-              <button className="bg-red-500 text-white p-2 rounded-md">
-                Add to cart
-              </button>
+              <p className="p-4 2xl:p-8">{item.desc}</p>
+              <span className="text-xl font-bold">${item.price}</span>
             </div>
           </div>
         ))}
@@ -38,4 +52,4 @@ const FeaturedItems = () => {
   );
 };
 
-export default FeaturedItems;
+export default Featured;
